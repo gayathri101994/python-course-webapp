@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family:'Segoe UI'; background:#eef2f7; }
+
+.navbar { background:#002147; padding:10px; }
+.navbar a { color:white; margin-right:20px; }
+
+.section {
+    background:white;
+    margin:20px;
+    padding:20px;
+    border-left:5px solid #002147;
+}
+
+.code {
+    background:black;
+    color:#00ffcc;
+    padding:10px;
+}
+
+.output {
+    background:#e6f7ff;
+    padding:10px;
+}
+
+.footer {
+    text-align:center;
+    background:#002147;
+    color:white;
+    padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<a href="/">Home</a>
+</div>
+
+<h1>{{ data.title }}</h1>
+
+{% for s in data.sections %}
+<div class="section">
+    <h3>{{ s.heading }}</h3>
+    <p>{{ s.text }}</p>
+
+    <div class="code"><pre>{{ s.code }}</pre></div>
+    <b>Output:</b>
+    <div class="output"><pre>{{ s.output }}</pre></div>
+</div>
+{% endfor %}
+
+<!-- ✅ NAVIGATION BUTTONS (ONLY ONCE) -->
+<div style="display:flex; justify-content:space-between; margin:20px;">
+
+{% if prev_topic %}
+<a href="/learn/{{ prev_topic }}">
+<button>⬅ Previous</button>
+</a>
+{% endif %}
+
+{% if next_topic %}
+<a href="/learn/{{ next_topic }}">
+<button>Next ➡</button>
+</a>
+{% endif %}
+
+</div>
+
+<div class="footer">
+Developed by Dr. Gayathri S S
+</div>
+
+</body>
+</html>

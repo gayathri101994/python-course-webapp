@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Python Learning App</title>
+
+<style>
+body {
+    font-family: 'Segoe UI';
+    margin: 0;
+    background: #eef2f7;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #002147;
+    padding: 10px;
+}
+
+.navbar a {
+    color: white;
+    margin-right: 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+/* HEADER */
+.header {
+    background: #002147;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* LOGO */
+.logo {
+    position: absolute;
+    top: 50px;
+    left: 20px;
+    width: 80px;
+}
+
+/* MODULE CARDS */
+.container {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card a {
+    text-decoration: none;
+    color: #002147;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    background: #002147;
+    color: white;
+    padding: 12px;
+    margin-top: 40px;
+    font-size: 14px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="/">Home</a>
+     <a href="/about">About</a>
+    <a href="/topic/basics">Module 1</a>
+    <a href="/topic/functions">Module 2</a>
+    <a href="/topic/numpy_matplotlib">Module 3</a>
+    <a href="/topic/module4">Module 4 </a>
+    <a href="/topic/module5">module5 </a>
+</div>
+
+<!-- LOGO -->
+<img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+
+<!-- HEADER -->
+<div class="header">
+    <h1>21ECE201J - Python & Scientific Python</h1>
+    <p>Interactive Learning & Assessment Platform</p>
+</div>
+
+<!-- MODULES -->
+<div class="container">
+    <div class="card"><a href="/topic/basics">Module 1: Python Basics</a></div>
+    <div class="card"><a href="/topic/functions">Module 2: Functions</a></div>
+    <div class="card"><a href="/topic/numpy_matplotlib">Module 3: NumPy and Matplotlib</a></div>
+    <div class="card"><a href="/topic/module4">Module 4: Pandas and Differential Equations</a></div>
+    <div class="card"><a href="/topic/module5">Module 5:Random Library & Simple Game</a></div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    Developed by Dr. Gayathri S S | Department of ECE | SRM IST
+</div>
+
+</body>
+
+</html>

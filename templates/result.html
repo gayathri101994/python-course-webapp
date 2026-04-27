@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family:'Segoe UI'; background:#eef2f7; }
+
+.container {
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:20px;
+}
+
+.correct { color:green; }
+.wrong { color:red; }
+
+button {
+    background:#002147;
+    color:white;
+    padding:10px;
+    border:none;
+}
+
+.footer {
+    text-align:center;
+    background:#002147;
+    color:white;
+    padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Score: {{ score }}/{{ total }}</h2>
+
+{% for r in results %}
+<p><b>{{ r.question }}</b></p>
+
+{% if r.selected == r.correct %}
+<p class="correct">✔ Correct</p>
+{% else %}
+<p class="wrong">✘ Wrong</p>
+<p>Your Answer: {{ r.selected }}</p>
+<p>Correct Answer: {{ r.correct }}</p>
+{% endif %}
+
+<hr>
+{% endfor %}
+
+<!-- ✅ NAVIGATION BUTTONS -->
+<div style="display:flex; justify-content:space-between; margin-top:20px;">
+
+{% if prev_topic %}
+<a href="/learn/{{ prev_topic }}">
+<button>⬅ Previous Module</button>
+</a>
+{% endif %}
+
+{% if next_topic %}
+<a href="/learn/{{ next_topic }}">
+<button>Next Module ➡</button>
+</a>
+{% endif %}
+
+</div>
+
+</div>
+
+<div class="footer">
+Developed by Dr. Gayathri S S
+</div>
+
+</body>
+</html>

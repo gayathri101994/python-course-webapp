@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family:'Segoe UI'; background:#eef2f7; }
+
+.container {
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:20px;
+}
+
+.question {
+    margin-bottom:20px;
+    padding:15px;
+    background:#f9fbff;
+    border-left:5px solid #002147;
+}
+
+.option {
+    display:block;
+    margin:5px;
+}
+
+button {
+    background:#002147;
+    color:white;
+    padding:10px;
+}
+
+.footer {
+    text-align:center;
+    background:#002147;
+    color:white;
+    padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>{{ topic }} - {{ level }}</h2>
+
+<form method="POST" action="/result/{{ topic }}/{{ level }}">
+
+{% for q in questions %}
+<div class="question">
+    <p><b>Q{{ loop.index }}.</b></p>
+    <pre>{{ q.q }}</pre>
+
+    {% set idx = loop.index0 %}
+    {% for opt in q.opts %}
+    <label class="option">
+        <input type="radio" name="{{ idx }}" value="{{ opt }}" required>
+        {{ opt }}
+    </label>
+    {% endfor %}
+</div>
+{% endfor %}
+
+<button type="submit">Submit</button>
+
+</form>
+
+<!-- ✅ CORRECT NAVIGATION -->
+<div style="display:flex; justify-content:space-between; margin:20px;">
+
+{% if prev_topic %}
+<a href="/quiz/{{ prev_topic }}/{{ level }}">
+<button>⬅ Previous</button>
+</a>
+{% endif %}
+
+{% if next_topic %}
+<a href="/quiz/{{ next_topic }}/{{ level }}">
+<button>Next ➡</button>
+</a>
+{% endif %}
+
+</div>
+
+</div>
+
+<div class="footer">
+Developed by Dr. Gayathri S S
+</div>
+
+</body>
+</html>
